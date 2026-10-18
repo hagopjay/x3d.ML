@@ -1,6 +1,6 @@
 """Stamp a trace-pipeline run with an x3dprov chain, or audit a stamped scene against the files it came from (docs/TRACE-PROVENANCE.md).
 Usage: python3 stamp_run.py TRACE SCENE [--ledger PATH] [--out PATH] [--build-script PATH] [--blender-version S] [--exporter-version S]
-                            [--param K=V ...] [--validator-json FILE] [--root DIR]
+                            [--param K=V ...] [--evidence NAME=PATH ...] [--validator-json FILE] [--root DIR]
        python3 stamp_run.py audit STAMPED TRACE [--scene SCENE] [--ledger PATH] [--validator-json FILE] [--no-revalidate] [--root DIR]
 The stamped scene goes to a new path (default <root>/out/<scene stem>.stamped.x3d; an existing file is never overwritten) and verify() + audit() are
 printed. Exit 0: chain verified and audit clean; 1: audit failed; 2: refused (bad trace, no build script, existing output ...).
@@ -34,6 +34,7 @@ def main(argv=None):
     else:
         ap.add_argument("trace"); ap.add_argument("scene"); ap.add_argument("--out"); ap.add_argument("--build-script"); ap.add_argument("--blender-version")
         ap.add_argument("--exporter-version"); ap.add_argument("--param", action="append", default=[], metavar="K=V")
+        ap.add_argument("--evidence", action="append", default=[], metavar="NAME=PATH", help="a file the builder left (build report, render check), path relative to the root: hashed, re-hashed by audit")
     ap.add_argument("--ledger"); ap.add_argument("--root", help="pipeline root (default: parent of traces/)"); ap.add_argument("--validator-json")
     a = ap.parse_args(argv)
     root = a.root or T.default_root(a.trace); vj = json.load(open(a.validator_json)) if a.validator_json else None
@@ -42,7 +43,7 @@ def main(argv=None):
             xml = open(a.stamped, "rb").read().decode("utf-8")
             r = T.audit_trace(xml, a.trace, a.scene, a.ledger, root, vj, not a.no_revalidate); report(r, P.verify(xml)); return 0 if r["ok"] else 1
         params = {k: _val(v) for k, _, v in (p.partition("=") for p in a.param)}
-        build = T.resolve_build(root, a.scene, a.build_script, a.blender_version, a.exporter_version, params)
+        build = T.resolve_build(root, a.scene, a.build_script, a.blender_version, a.exporter_version, params, dict(p.partition("=")[::2] for p in a.evidence))
         out = a.out or os.path.join(root, "out", os.path.splitext(os.path.basename(a.scene))[0] + ".stamped.x3d")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         ledger = a.ledger or os.path.join(root, T.LEDGER_REL)

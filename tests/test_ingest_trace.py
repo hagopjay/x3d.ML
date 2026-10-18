@@ -162,6 +162,19 @@ def test_build_facts_come_from_flags_over_sidecar_and_a_missing_script_is_refuse
         run.build()
 
 
+def test_evidence_files_are_hashed_and_an_edit_or_a_missing_file_is_named(run):
+    rep = run.root + "/out/r.build.json"; open(rep, "w").write('{"step": 1}')
+    xml = run.stamp(evidence={"build_report": "out/r.build.json"}); ev = P.summary(xml)[1]["evidence"]
+    assert ev == {"build_report": {"path": "out/r.build.json", "sha256": T.R.file_sha(rep), "bytes": 11}} and run.audit(xml)["ok"]
+    open(rep, "w").write('{"step": 2}')
+    assert has(run.audit(xml), "[build]", "evidence.build_report.sha256")
+    os.remove(rep)
+    a = run.audit(xml)
+    assert a["ok"] and any("evidence file build_report not found" in n for n in a["not_checked"])     # cannot compare what is gone, and says so
+    with pytest.raises(FileNotFoundError, match="evidence file"):
+        run.build(evidence={"x": "nope.json"})
+
+
 # ---- a: the synthetic flag ----------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("flag", [True, False])
@@ -408,11 +421,11 @@ def test_strings_add_step_would_mangle_are_refused_or_carried_intact_never_silen
 
 def test_cli_stamp_then_audit_and_exit_codes(run, capsys, tmp_path):
     vj = str(tmp_path / "v.json"); json.dump(VAL, open(vj, "w")); out = str(tmp_path / "stamped.x3d")
-    argv = [run.trace, run.scene, "--out", out, "--validator-json", vj, "--blender-version", "5.1.0", "--param", "n=3", "--param", "mode=fast"]
+    argv = [run.trace, run.scene, "--out", out, "--validator-json", vj, "--blender-version", "5.1.0", "--param", "n=3", "--param", "mode=fast", "--evidence", "builder=scripts/scene/trace_to_scene.py"]
     assert S.main(argv) == 0
     text = capsys.readouterr().out
     assert "verify: verified (4 steps)" in text and "audit:  verified" in text and "d bigquery ledger n/a" in text and "synthetic True" in text
-    assert P.summary(open(out).read())[1]["params"] == {"n": 3, "mode": "fast"}
+    assert P.summary(open(out).read())[1]["params"] == {"n": 3, "mode": "fast"} and P.summary(open(out).read())[1]["evidence"]["builder"]["path"] == "scripts/scene/trace_to_scene.py"
     assert S.main(argv) == 2 and "refused" in capsys.readouterr().err                # never overwrites
     assert S.main(["audit", out, run.trace, "--scene", run.scene, "--validator-json", vj]) == 0
     run.edit_trace(lambda t: t["metrics"].__setitem__("messages", 1))

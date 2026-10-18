@@ -1,7 +1,7 @@
 """Stamp a trace-pipeline run (an x3d-trace/1 file + the scene exported from it) with an x3dprov chain on the scene itself (docs/TRACE-PROVENANCE.md).
   ingest     trace + scene sha256/size, the trace's source block verbatim (kind, synthetic, engine, origin, provenance incl. BigQuery job ids and bytes),
              and the numbers the scene shows (metrics, per-stage metrics, flows, entities, per-channel series digests) as "claims"
-  transform  the scene build: build-script sha256, Blender version, exporter version, build parameters
+  transform  the scene build: build-script sha256, Blender version, exporter version, build parameters, hashes of the builder's own reports (evidence)
   validate   x3d_mcp XSD + semantic results on the scene (verdict valid / invalid; an honest invalid record still audits clean)
   summary    redundant roll-up so validate has a successor (DESIGN.md section 3, limit 1)
 audit_trace() = verify() plus four honesty invariants, each of which has a test that breaks it (tests/test_ingest_trace.py):
@@ -96,9 +96,20 @@ def scene_facts(raw, name=None, stamped_ok=False):
 
 # ---- build + validate facts ---------------------------------------------------------------------------------------------
 
-def resolve_build(root, scene_path, script=None, blender=None, exporter=None, params=None):
+def evidence_facts(root, evidence):
+    """{name: {path (relative to root), sha256, bytes}} for files the builder left behind (its build report, its render check); a missing file is refused."""
+    out = {}
+    for name, p in (evidence or {}).items():
+        p = p if os.path.isabs(p) else os.path.join(root, p)
+        if not os.path.isfile(p):
+            raise FileNotFoundError(f"evidence file not found: {p}")
+        out[name] = {"path": os.path.relpath(p, root), "sha256": R.file_sha(p), "bytes": os.path.getsize(p)}
+    return out
+
+
+def resolve_build(root, scene_path, script=None, blender=None, exporter=None, params=None, evidence=None):
     """Build facts: flags win over <scene stem>.build.json (written by the builder, optional) over defaults. Blender, exporter and params are
-    DECLARED by whoever builds; only the script is hashed. A missing script is refused (a null hash would look like a record)."""
+    DECLARED by whoever builds; the script and the evidence files are hashed. A missing script or evidence file is refused (a null hash would look like a record)."""
     side = os.path.splitext(scene_path)[0] + ".build.json"
     d = json.load(open(side)) if os.path.exists(side) else {}
     script = script or d.get("script") or os.path.join(root, SCRIPT_REL)
@@ -106,7 +117,7 @@ def resolve_build(root, scene_path, script=None, blender=None, exporter=None, pa
     if not os.path.isfile(script):
         raise FileNotFoundError(f"build script not found: {script} (pass --build-script)")
     return {"script": script, "script_rel": os.path.relpath(script, root), "blender": blender or d.get("blender"), "exporter": exporter or d.get("exporter"),
-            "params": {**(d.get("params") or {}), **(params or {})}}
+            "params": {**(d.get("params") or {}), **(params or {})}, "evidence": evidence_facts(root, evidence)}
 
 
 def _section(report, name):
@@ -255,12 +266,13 @@ def trace_steps(trace_path, scene, build, validation, ledger_path=None):
     xf = {"op": "transform", "kind": "trace-to-scene", "agent": os.path.basename(build["script"]), "trace_sha256": tsha,
           "script": {"path": build["script_rel"], "sha256": build.get("script_sha256") or R.file_sha(build["script"])},
           "blender": build.get("blender"), "exporter": build.get("exporter") or gen, "exporter_source": "declared" if build.get("exporter") else ("scene-meta" if gen else None),
-          "params": build.get("params") or {}, "note": "blender, exporter and params are declared by the builder; the script hash and the scene's generator meta are the witnessed parts"}
+          "params": build.get("params") or {}, "evidence": build.get("evidence") or {},
+          "note": "blender, exporter and params are declared by the builder; the script hash, the evidence file hashes and the scene's generator meta are the witnessed parts"}
     ok = validation["xsd"]["valid"] and validation["semantic"]["errors"] == 0
     val = {"op": "validate", "validator": "x3d_mcp validate_x3d + validate_semantic", "validator_ref": validation["validator_ref"],
            "scene_file_sha256": scene["file_sha256"], "xsd": validation["xsd"], "semantic": validation["semantic"], "verdict": "valid" if ok else "invalid", "repo": validation.get("repo")}
     done = {"op": "summary", "agent": "ingest_trace.py", "kind": src.get("kind"), "synthetic": src["synthetic"], "trace_sha256": tsha, "scene_file_sha256": scene["file_sha256"],
-            "verdict": val["verdict"], "claims": {k: len(v) for k, v in claims.items() if isinstance(v, (dict, list))},
+            "verdict": val["verdict"], "claims": {**{k: len(claims[k]) for k in ("metrics", "stages", "flows", "entities")}, "channels": len(claims["series"]["channels"])},
             "ledger_jobs": len(ingest["ledger"].get("jobs") or {}) if "ledger" in ingest else None,
             "note": "redundant roll-up so the validate step has a successor (DESIGN.md section 3, limit 1)"}
     return [ingest, xf, val, done]
@@ -342,6 +354,12 @@ def audit_trace(xml, trace_path, scene_path=None, ledger_path=None, root=None, v
     s = rec[1].get("script") or {}; script = os.path.join(root, s.get("path") or SCRIPT_REL)
     build = {"script": script, "script_rel": s.get("path"), "blender": rec[1].get("blender"), "params": rec[1].get("params"),
              "exporter": rec[1].get("exporter") if rec[1].get("exporter_source") == "declared" else None}
+    build["evidence"] = {}
+    for n, e in (rec[1].get("evidence") or {}).items():       # re-hashed where found, like the script
+        try:
+            build["evidence"].update(evidence_facts(root, {n: (e or {}).get("path") or ""}))
+        except FileNotFoundError:
+            build["evidence"][n] = e; skipped.append(f"evidence file {n} not found under {root}: its hash was not compared")
     if not os.path.isfile(script):
         build["script_sha256"] = s.get("sha256"); skipped.append(f"build script not found at {script}: its hash was not compared")
     skipped.append("blender version, exporter version and build params: declared by the builder, nothing on disk to compare")
