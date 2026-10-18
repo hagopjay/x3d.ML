@@ -44,13 +44,13 @@ One story, three beats, every number clickable down to its chain.
 | I1 | Record at run time, not ingest: Blender build hash, repo sha and dirty flag, validator sha written into the suite manifest | x3d-blender-io (suite runner) | `predates_run` is gone from new chains | none |
 | I2 | `pipeline` script: author, export, validate (x3d_mcp), render (X_ITE), stamp, in one headless command | x3d.ML | one command gives a chain that `verify()`s and `audit()`s, on Blender 5.1 and 5.2 | I1 |
 | I3 | API-surface check: for every `bpy` name (and each `rigid_body`, node-socket name the suite relies on) ask `bl_rna` in each Blender version; chain gets `api_surface_sha256` and the missing names | x3d.ML tool, run in x3d-blender-io CI | a report per version; 4.2 and 5.0 either pass or have named failures | none |
-| I4 | Widen the matrix to 4.2 (declared minimum), 4.5, 5.0, 5.1, 5.2; ingest each run into its own ledger | x3d-blender-io CI | `blender_version_min` is either proven or raised | I3 |
+| I4 | Add 4.2.x (declared minimum, latest LTS patch) to the CI matrix beside 4.5.14, 5.1.2, 5.2.2 (`ci.yml` `blender:` list; `install_blender.sh` already takes any version); ingest each run into its own ledger | x3d-blender-io CI | `blender_version_min` is either proven or raised | I3 |
 | I5 | Add XSD and semantic validation of the exported suite scenes (x3d_mcp) and an X_ITE nonblank step to the suite chains | x3d.ML | each chain gains `validate` (fork) and `render` steps | I2 |
 | I6 | x3d.poc evidence page with in-browser verify, plus the `public` redaction profile (DESIGN limit 4) | x3d.poc, x3d.ML | page verifies the ledger offline and tampering turns it red; no tool or model names in the public build | I1 |
 | I7 | Physics round trip as a regression: definition loss (now 100 percent) and baked-motion survival tracked per exporter commit | x3d-blender-io, x3d.ML | metrics ingested per commit; a drop in loss fails the check | I2 |
 | I8 | Ed25519 sealing of the head hash (DESIGN 0.2); key stays with the user | x3d.ML | last-step edit detected without sources | his decision |
 
-## 5. Decisions for the user
+## 5. Decisions for the user (item 4 settled 17 Oct)
 
 1. **blender_mcp's role.** Recommendation: keep it as an optional authoring front-end (agents driving a live Blender), record it as a `transform`-class step with the add-on protocol version when used, and keep it out of CI and out of the shipped add-on. The alternative is to drop it from the stack; nothing breaks today either way.
 2. **Pin or fork.** Pin to a sha in a small `requirements`-style note; fork only if we need the 54 ms poll fixed (B-20).
