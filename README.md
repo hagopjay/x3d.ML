@@ -22,3 +22,8 @@ the measured results, and `docs/LOG.md` for the running log.
 ## Value evidence
 
 `src/x3dtrace.py` checks, with no model call, that the exact words a writer quotes for a value are in the source, hold the value, and says where they sit (and, for a scene, which node and where in world space). `src/x3dprov_trace.py` stores the result as a `trace` step in the scene's own chain, and the PROV-O and OpenLineage views carry it. Guide: `docs/TRACE.md`; measured results: `docs/DESIGN.md` section 11. The method is Umair Ali Khan's and GAIK's (MIT); see `NOTICE-x3dtrace.md`.
+
+## Trace runs as evidence
+
+`src/stamp_run.py TRACE SCENE` stamps a trace-pipeline run (an `x3d-trace/1` file and the X3D scene built from it) with one `x3dprov` chain; `stamp_run.py audit` checks it against the files: the synthetic flag, the claimed numbers, the scene bytes and, for BigQuery, the spend ledger. Plain-language page: `docs/TRACE-PROVENANCE.md`; where it stands: `docs/TRACE-PROV-STATUS.md`; tests: `tests/test_ingest_trace.py`.
+

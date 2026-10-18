@@ -352,12 +352,14 @@ def audit_trace(xml, trace_path, scene_path=None, ledger_path=None, root=None, v
     else:
         val = _validation_from_record(rec[2]); skipped.append("x3d_mcp was not re-run (not the recorded commit, not found, or --no-revalidate): only the recorded verdict's consistency was checked")
     lp = ledger_path or os.path.join(root, LEDGER_REL)
-    exp = trace_steps(trace_path, scene, build, val, lp)
+    exp = trace_steps(trace_path, scene, build, val, lp); echoed = set()
     for i, (r, e) in enumerate(zip(rec, exp)):               # names of files are labels, not evidence; the ledger's at_stamp block is a point in time
         for blk, key in (("trace", "file"), ("scene", "file"), ("ledger", "file"), ("script", "path"), ("ledger", "at_stamp")):
             if isinstance(r.get(blk), dict) and isinstance(e.get(blk), dict) and key in r[blk]:
                 e[blk][key] = r[blk][key]
-        ds = [d for k in sorted((set(r) | set(e)) - R.CHAIN - R.IGNORE) for d in leaf_diffs(r.get(k, ABSENT), e.get(k, ABSENT), k)]
+        ds = [d for k in sorted((set(r) | set(e)) - R.CHAIN - R.IGNORE) for d in leaf_diffs(r.get(k, ABSENT), e.get(k, ABSENT), k) if k not in echoed]
+        if i == 0:                                           # a changed file is reported once, by the ingest step; later steps only echo its hash
+            echoed = {k for k, p in (("trace_sha256", "trace.sha256:"), ("scene_file_sha256", "scene.file_sha256:")) if any(d.startswith(p) for d in ds)}
         for d in ds[:8]:
             v[("c" if d.startswith("scene.") else "d" if d.startswith("ledger.") else "b") if i == 0 else ("build", "validate", "summary")[i - 1]].append(f"step {i + 1} ({OPS[i]}): {d}")
         if len(ds) > 8:

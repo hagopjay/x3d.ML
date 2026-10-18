@@ -235,6 +235,7 @@ def test_one_number_edited_in_the_trace_is_named_by_audit(run, name, edit):
     run.edit_trace(edit)
     a = run.audit(xml)
     assert a["status"] == "evidence-mismatch" and a["checks"]["b"] == "FAIL" and has(a, name) and has(a, "trace.sha256")
+    assert not has(a, "[build]") and not has(a, "[summary]")                      # the changed file is reported once, not echoed by every later step
     assert P.verify(xml)["status"] == "verified"                                  # the chain cannot see a file it does not carry
 
 

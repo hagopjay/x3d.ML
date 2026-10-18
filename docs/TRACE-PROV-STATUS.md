@@ -13,7 +13,7 @@ Written 2026-10-17 ~22:40 PDT at the parent's request (rate limits tight, wind d
 
 ## Not done
 1. Stamp the real scenes: `scenes/kafka-gossip.x3d` and `scenes/bq-wikipedia.x3d` (trace-scene agent; absent at last check) and `scripts/scene/trace_to_scene.py` (the default build script; absent). Keep committed samples < 1 MB (stamped scenes are the scene + about 24 KB); otherwise reference path + hash.
-2. `docs/TRACE-PROVENANCE.md`: the plain-language page for X3D people (the four invariants, what the chain proves and does not). `docs/LOG.md` entry. One README line.
+2. (Done after the WIP commit: `docs/TRACE-PROVENANCE.md`, the `docs/LOG.md` entry and the README line.)
 3. Ready-to-paste PR title + body (the parent asked for it at the end), final totals, the hashes of the real stamped scenes.
 
 ## Resume (exact commands)
