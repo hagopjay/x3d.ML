@@ -16,7 +16,7 @@ python src/stamp_run.py audit STAMPED.x3d TRACE.json --scene SCENE.x3d    # late
 | Step | In plain words |
 |---|---|
 | ingest | which trace and which scene (sha256 and size of each); the trace's `source` block copied word for word (kind, synthetic, engine, where the data came from, BigQuery job ids and bytes, and what was left out and by which rule); every number the scene can show (headline metrics, per-stage metrics, flows, entities, each time series as a short fingerprint); for BigQuery, what the spend ledger says about its jobs |
-| transform | which build script (its sha256), which Blender and exporter versions, which parameters |
+| transform | which build script (its sha256), which Blender and exporter versions, which parameters, and the hashes of the files the builder left behind (its build report, its render check, the `.blend`; `--evidence`) |
 | validate | what the x3d_mcp validator said about the scene (schema and semantic checks), which commit of the validator said it, and the verdict |
 | summary | a short roll-up, so the validate step is not the last one (DESIGN.md section 3, limit 1) |
 
@@ -32,16 +32,20 @@ python src/stamp_run.py audit STAMPED.x3d TRACE.json --scene SCENE.x3d    # late
 
 **d. BigQuery stayed in budget, on public data** (`kind: bigquery` only). The audit fails unless: the dataset is under `bigquery-public-data`; every job id of the trace is in `ledger/bq-ledger.jsonl` and closed out with bytes billed; no query billed more than 10 GB (every ledger row, not only this trace's); the ledger total is at most 50 GB (decimal GB; a query launched but never closed out counts at its cap, a dry run costs nothing); the trace's SQL hashes and its total billed bytes match the ledger rows of its own jobs. Rows that bill without a job id (the back-filled `pre-ledger-metadata-queries`, 20,971,520 bytes) are listed as an accepted exception, counted in the total, and never fail the audit.
 
-### Measured (C, real traces and real ledger, **stand-in scene**; the real scenes were not built yet)
+### Measured (C, the two real runs: real traces, real scenes, real ledger; `runs/trace-prov-2026-10-18/RESULT.md`)
 
-| What was done to the stamped run | `verify()` | `audit` |
+The Kafka scene (752,673 B) and the BigQuery scene (502,624 B) each became a 4-step chain (about 25 KB of record) that `verify()` and `audit` pass; x3d_mcp says valid with 0 semantic errors. Edits were made on copies only:
+
+| What was done | `verify()` | `audit` |
 |---|---|---|
 | nothing (Kafka, BigQuery) | verified | verified; BigQuery lists the one exception |
-| one metric edited in the trace | verified | evidence-mismatch, names `claims.metrics.peak_lag_messages` |
-| `synthetic` flipped to false in the Kafka trace | verified | violation `[a]` |
-| a job id that is not in the ledger | verified | violation `[d] job ...: not in the ledger` |
-| `data.origin` outside the public datasets | verified | violation `[d] dataset: ... is not under bigquery-public-data` |
-| a node size edited in the stamped scene | stale | stale |
+| one metric edited in a copy of the Kafka trace | verified | evidence-mismatch, names `claims.metrics.peak_lag_messages` |
+| `synthetic` flipped to false in a copy of the Kafka trace | verified | violation `[a]` |
+| `data.omitted_by_rule.count` edited in a copy of the BigQuery trace | verified | evidence-mismatch, names it |
+| one query's `bytes_billed` set to 10 GB + 1 in a copy of the ledger | verified | violation `[d]` |
+| one query's row removed from a copy of the ledger | verified | violation `[d] job ...: not in the ledger` |
+| ONE byte of a copy of the stamped Kafka scene | stale | stale |
+| ONE extra space in a copy of the unstamped Kafka scene | verified | evidence-mismatch, names `scene.bytes` and `scene.file_sha256` |
 
 `verify()` stays `verified` after a trace edit on purpose: the record cannot see a file it does not carry. That is what the audit is for. Exit codes of `stamp_run.py`: 0 clean, 1 audit failed, 2 refused (bad trace, no build script, output exists).
 
@@ -55,7 +59,7 @@ python src/stamp_run.py audit STAMPED.x3d TRACE.json --scene SCENE.x3d    # late
 - **Tamper-proofing.** There is no signature (DESIGN.md): the record catches accidents and pipeline gaps. Someone who edits everything and re-stamps passes. Signing is the next step.
 - **Everything a viewer reads.** The trace's `notes` (the caveats shown to the viewer) are not claimed yet; deleting one changes the trace's sha256 but is not named.
 
-## Reading an audit (C, stand-in scene, real BigQuery trace and ledger)
+## Reading an audit (C, the real BigQuery run)
 
 ```
 verify: verified (4 steps)

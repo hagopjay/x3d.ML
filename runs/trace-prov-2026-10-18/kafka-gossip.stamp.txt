@@ -1,0 +1,10 @@
+stamped: /Users/handshake/Projects/x3d/work/trace-pipeline/scenes/stamped/kafka-gossip.stamped.x3d (778105 bytes)
+scene sha256 f4d174ae72e12c4a77df3c46d3c7fb0b30a1aaa515a384d1108e64d135f48ca8  trace sha256 3e85b454890bcbc87a9ce74be0bdda8303a386e8237aab04c33ffe0d0813af30
+source.kind kafka-sim, synthetic True, validate: valid (x3d_mcp fa0b389)
+verify: verified (4 steps)
+audit:  verified
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger n/a
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
