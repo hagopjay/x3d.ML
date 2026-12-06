@@ -34,7 +34,7 @@ def _graph(name, x):
 
 
 def test_the_repo_has_the_chains_we_think():
-    assert len(SCENES) == 179 and len(CHAINS) == 182
+    assert len(SCENES) == 179 and len(CHAINS) == 184   # 182 + the two stamped runs (runs/trace-prov-2026-10-18)
     assert all(P.verify(x)["status"] == "verified" for _, x in SCENES)
 
 
@@ -163,7 +163,7 @@ def test_openlineage_every_chain_schema_valid_and_lossless():
         for e in evs:                                                        # exactly one START and one terminal event per run
             runs.setdefault(e["run"]["runId"], []).append(e["eventType"])
         assert all(v[0] == "START" and len(v) == 2 and v[1] in ("COMPLETE", "FAIL") for v in runs.values())
-    assert counts == {"START": 766, "COMPLETE": 646, "FAIL": 120}            # 120 = gpu-phase chains whose last verdict is invalid
+    assert counts == {"START": 776, "COMPLETE": 656, "FAIL": 120}            # 120 = gpu-phase chains whose last verdict is invalid; +5 each per stamped run (4 steps + 1 = 5 runs) x 2 runs = +10
 
 
 def test_openlineage_facets_and_times():
