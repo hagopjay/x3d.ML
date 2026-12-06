@@ -1,0 +1,11 @@
+stamped: /Users/handshake/Projects/x3d/work/trace-pipeline/scenes/stamped/bq-wikipedia.stamped.x3d (527094 bytes)
+scene sha256 c4be8bef6442557468c462d0cda0648b1e385481b184c368ac86003551508c6a  trace sha256 0ed4d871f59728951c05814a819ba6dd91e52b342d6587afaa59a6d6ee79d1ea
+source.kind bigquery, synthetic False, validate: valid (x3d_mcp fa0b389)
+verify: verified (4 steps)
+audit:  verified
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger ok
+  exception: ledger row 'pre-ledger-metadata-queries': 20971520 bytes billed with no job id or sql hash (accepted exception; counted in the 50 GB total)
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare

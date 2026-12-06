@@ -1,0 +1,109 @@
+--- kafka-gossip: audit of the real stamped file against the real files: rc 0
+verify: verified (4 steps)
+audit:  verified
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger n/a
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- bq-wikipedia: audit of the real stamped file against the real files: rc 0
+verify: verified (4 steps)
+audit:  verified
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger ok
+  exception: ledger row 'pre-ledger-metadata-queries': 20971520 bytes billed with no job id or sql hash (accepted exception; counted in the 50 GB total)
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- kafka-gossip: audit with only the stamped file (no --scene): rc 0
+verify: verified (4 steps)
+audit:  verified
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger n/a
+  not checked: scene byte hash: the scene given is stamped, so only its content hash (and verify()) could be compared; pass the unstamped scene to compare bytes
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- K1 kafka: one metric (peak_lag_messages 2791 -> 2792) edited in a COPY of the trace: rc 1
+verify: verified (4 steps)
+audit:  evidence-mismatch
+  a synthetic flag  ok
+  b trace numbers   FAIL
+  c scene file      ok
+  d bigquery ledger n/a
+  ! [b] step 1 (ingest): claims.metrics.peak_lag_messages: record 2791 vs source 2792
+  ! [b] step 1 (ingest): trace.bytes: record 49507 vs source 56972
+  ! [b] step 1 (ingest): trace.sha256: record 3e85b454890bcbc87a9ce74be0bdda8303a386e8237aab04c33ffe0d0813af30 vs source 11fe25c8e0f1af4a6119489b0bb38c3d14d1baba536332747967a4e6cda55bc0
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- K2 kafka: synthetic flipped to false in a COPY of the trace: rc 1
+verify: verified (4 steps)
+audit:  violation
+  a synthetic flag  FAIL
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger n/a
+  ! [a] trace file: source.kind 'kafka-sim' is a simulator, so source.synthetic must be true (trace says false)
+
+--- K3 kafka: ONE byte of a COPY of the stamped scene (7.840000 -> 7.840001): rc 1
+verify: stale (4 steps)
+audit:  stale
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger n/a
+  ! file content differs from last recorded output (edited after the last step, untracked)
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- K4 kafka: ONE extra space (whitespace only) in a COPY of the unstamped scene: rc 1
+verify: verified (4 steps)
+audit:  evidence-mismatch
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      FAIL
+  d bigquery ledger n/a
+  ! [c] step 1 (ingest): scene.bytes: record 752673 vs source 752674
+  ! [c] step 1 (ingest): scene.file_sha256: record f4d174ae72e12c4a77df3c46d3c7fb0b30a1aaa515a384d1108e64d135f48ca8 vs source bb80a84b5704645d633888e2a766cbc76c1603e36ba21384f9c7a3d99bf997a0
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- B1 bq: data.omitted_by_rule.count 2 -> 0 in a COPY of the trace: rc 1
+verify: verified (4 steps)
+audit:  evidence-mismatch
+  a synthetic flag  ok
+  b trace numbers   FAIL
+  c scene file      ok
+  d bigquery ledger ok
+  ! [b] step 1 (ingest): source.data.omitted_by_rule.count: record 2 vs source 0
+  ! [b] step 1 (ingest): trace.bytes: record 26056 vs source 30414
+  ! [b] step 1 (ingest): trace.sha256: record 0ed4d871f59728951c05814a819ba6dd91e52b342d6587afaa59a6d6ee79d1ea vs source 00cd28bbf08183deb55f9f9ba584ab9b3421e91cf17d3eb5f6acfec7a050eb5e
+  exception: ledger row 'pre-ledger-metadata-queries': 20971520 bytes billed with no job id or sql hash (accepted exception; counted in the 50 GB total)
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- B2 bq: q1 bytes_billed raised to 10 GB + 1 in a COPY of the ledger: rc 1
+verify: verified (4 steps)
+audit:  violation
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger FAIL
+  ! [d] step 1 (ingest): ledger.jobs.x3d_q1_rising_1792300697.bytes_billed: record 5730467840 vs source 10000000001
+  ! [d] ledger job x3d_q1_rising_1792300697: bytes_billed 10000000001 > 10000000000 (10 GB per query)
+  ! [d] provenance.bytes_billed 10837032960 != 15106565121 billed by those jobs in the ledger
+  exception: ledger row 'pre-ledger-metadata-queries': 20971520 bytes billed with no job id or sql hash (accepted exception; counted in the 50 GB total)
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare
+
+--- B3 bq: q2's done row removed from a COPY of the ledger: rc 1
+verify: verified (4 steps)
+audit:  violation
+  a synthetic flag  ok
+  b trace numbers   ok
+  c scene file      ok
+  d bigquery ledger FAIL
+  ! [d] step 1 (ingest): ledger.jobs.x3d_q2_hourly_1792300758: record {'bytes_billed': 5106565120, 'cap': None, 'dry_run_bytes': 5304168715, vs source None
+  ! [d] job x3d_q2_hourly_1792300758: not in the ledger
+  ! [d] query_sql_sha256 70d5d523e974 is not the sql hash of any ledger row for this trace's jobs
+  exception: ledger row 'pre-ledger-metadata-queries': 20971520 bytes billed with no job id or sql hash (accepted exception; counted in the 50 GB total)
+  not checked: blender version, exporter version and build params: declared by the builder, nothing on disk to compare

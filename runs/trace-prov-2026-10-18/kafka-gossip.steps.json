@@ -1,0 +1,1098 @@
+[
+ {
+  "agent": "ingest_trace.py",
+  "claims": {
+   "entities": {
+    "key0": {
+     "label": "Luna-Vance",
+     "rank": 1,
+     "series": null,
+     "stage": null,
+     "value": 34
+    },
+    "key1": {
+     "label": "Brenda-in-HR",
+     "rank": 2,
+     "series": null,
+     "stage": null,
+     "value": 23
+    },
+    "key2": {
+     "label": "Rex-Ardent",
+     "rank": 3,
+     "series": null,
+     "stage": null,
+     "value": 22
+    },
+    "key3": {
+     "label": "Number-42",
+     "rank": 4,
+     "series": null,
+     "stage": null,
+     "value": 9
+    },
+    "key4": {
+     "label": "Orion-Blake",
+     "rank": 5,
+     "series": null,
+     "stage": null,
+     "value": 8
+    },
+    "key5": {
+     "label": "Sasha-Quill",
+     "rank": 6,
+     "series": null,
+     "stage": null,
+     "value": 7
+    },
+    "key6": {
+     "label": "The-Intern",
+     "rank": 7,
+     "series": null,
+     "stage": null,
+     "value": 7
+    },
+    "key7": {
+     "label": "Mr-Pickles",
+     "rank": 8,
+     "series": null,
+     "stage": null,
+     "value": 7
+    },
+    "key8": {
+     "label": "Mira-Kovacs",
+     "rank": 9,
+     "series": null,
+     "stage": null,
+     "value": 6
+    },
+    "key9": {
+     "label": "DJ-Pixel",
+     "rank": 10,
+     "series": null,
+     "stage": null,
+     "value": 6
+    }
+   },
+   "flows": {
+    "K00>C0": {
+     "bytes": 220000,
+     "end_s": 31.25,
+     "records": 1000,
+     "start_s": 0.0
+    },
+    "K02>C0": {
+     "bytes": 41140,
+     "end_s": 31.25,
+     "records": 187,
+     "start_s": 0.0
+    },
+    "K02>C2": {
+     "bytes": 68640,
+     "end_s": 31.25,
+     "records": 312,
+     "start_s": 0.0
+    },
+    "K03>C0": {
+     "bytes": 278960,
+     "end_s": 31.25,
+     "records": 1268,
+     "start_s": 0.0
+    },
+    "K03>C1": {
+     "bytes": 178860,
+     "end_s": 31.25,
+     "records": 813,
+     "start_s": 0.0
+    },
+    "K04>C0": {
+     "bytes": 858440,
+     "end_s": 31.25,
+     "records": 3902,
+     "start_s": 0.0
+    },
+    "K04>C1": {
+     "bytes": 1560900,
+     "end_s": 31.25,
+     "records": 7095,
+     "start_s": 0.0
+    },
+    "K05>C1": {
+     "bytes": 115720,
+     "end_s": 31.25,
+     "records": 526,
+     "start_s": 0.0
+    },
+    "K05>C2": {
+     "bytes": 188760,
+     "end_s": 31.25,
+     "records": 858,
+     "start_s": 0.0
+    },
+    "K06>C0": {
+     "bytes": 257620,
+     "end_s": 31.25,
+     "records": 1171,
+     "start_s": 0.0
+    },
+    "K07>C1": {
+     "bytes": 123420,
+     "end_s": 31.25,
+     "records": 561,
+     "start_s": 0.0
+    },
+    "K08>C0": {
+     "bytes": 294800,
+     "end_s": 31.25,
+     "records": 1340,
+     "start_s": 0.0
+    },
+    "K08>C2": {
+     "bytes": 735460,
+     "end_s": 31.25,
+     "records": 3343,
+     "start_s": 0.0
+    },
+    "K09>C0": {
+     "bytes": 100760,
+     "end_s": 31.25,
+     "records": 458,
+     "start_s": 0.0
+    },
+    "K09>C1": {
+     "bytes": 63140,
+     "end_s": 31.25,
+     "records": 287,
+     "start_s": 0.0
+    },
+    "K10>C0": {
+     "bytes": 67320,
+     "end_s": 31.25,
+     "records": 306,
+     "start_s": 0.0
+    },
+    "K10>C1": {
+     "bytes": 70400,
+     "end_s": 31.25,
+     "records": 320,
+     "start_s": 0.0
+    },
+    "K11>C1": {
+     "bytes": 172700,
+     "end_s": 31.25,
+     "records": 785,
+     "start_s": 0.0
+    },
+    "K11>C2": {
+     "bytes": 230780,
+     "end_s": 31.25,
+     "records": 1049,
+     "start_s": 0.0
+    },
+    "K13>C1": {
+     "bytes": 488840,
+     "end_s": 31.25,
+     "records": 2222,
+     "start_s": 0.0
+    },
+    "P0>K00": {
+     "bytes": 42680,
+     "end_s": 30.0,
+     "records": 194,
+     "start_s": 0.0
+    },
+    "P0>K02": {
+     "bytes": 22660,
+     "end_s": 30.0,
+     "records": 103,
+     "start_s": 0.0
+    },
+    "P0>K03": {
+     "bytes": 93720,
+     "end_s": 30.0,
+     "records": 426,
+     "start_s": 0.0
+    },
+    "P0>K04": {
+     "bytes": 478060,
+     "end_s": 30.0,
+     "records": 2173,
+     "start_s": 0.0
+    },
+    "P0>K05": {
+     "bytes": 59620,
+     "end_s": 30.0,
+     "records": 271,
+     "start_s": 0.0
+    },
+    "P0>K06": {
+     "bytes": 55220,
+     "end_s": 30.0,
+     "records": 251,
+     "start_s": 0.0
+    },
+    "P0>K07": {
+     "bytes": 26840,
+     "end_s": 30.0,
+     "records": 122,
+     "start_s": 0.0
+    },
+    "P0>K08": {
+     "bytes": 206360,
+     "end_s": 30.0,
+     "records": 938,
+     "start_s": 0.0
+    },
+    "P0>K09": {
+     "bytes": 31680,
+     "end_s": 30.0,
+     "records": 144,
+     "start_s": 0.0
+    },
+    "P0>K10": {
+     "bytes": 27720,
+     "end_s": 30.0,
+     "records": 126,
+     "start_s": 0.0
+    },
+    "P0>K11": {
+     "bytes": 82280,
+     "end_s": 30.0,
+     "records": 374,
+     "start_s": 0.0
+    },
+    "P0>K13": {
+     "bytes": 99440,
+     "end_s": 30.0,
+     "records": 452,
+     "start_s": 0.0
+    },
+    "P1>K00": {
+     "bytes": 42240,
+     "end_s": 30.0,
+     "records": 192,
+     "start_s": 0.0
+    },
+    "P1>K02": {
+     "bytes": 23100,
+     "end_s": 30.0,
+     "records": 105,
+     "start_s": 0.0
+    },
+    "P1>K03": {
+     "bytes": 96800,
+     "end_s": 30.0,
+     "records": 440,
+     "start_s": 0.0
+    },
+    "P1>K04": {
+     "bytes": 488620,
+     "end_s": 30.0,
+     "records": 2221,
+     "start_s": 0.0
+    },
+    "P1>K05": {
+     "bytes": 62700,
+     "end_s": 30.0,
+     "records": 285,
+     "start_s": 0.0
+    },
+    "P1>K06": {
+     "bytes": 52360,
+     "end_s": 30.0,
+     "records": 238,
+     "start_s": 0.0
+    },
+    "P1>K07": {
+     "bytes": 26180,
+     "end_s": 30.0,
+     "records": 119,
+     "start_s": 0.0
+    },
+    "P1>K08": {
+     "bytes": 203940,
+     "end_s": 30.0,
+     "records": 927,
+     "start_s": 0.0
+    },
+    "P1>K09": {
+     "bytes": 35200,
+     "end_s": 30.0,
+     "records": 160,
+     "start_s": 0.0
+    },
+    "P1>K10": {
+     "bytes": 21780,
+     "end_s": 30.0,
+     "records": 99,
+     "start_s": 0.0
+    },
+    "P1>K11": {
+     "bytes": 75900,
+     "end_s": 30.0,
+     "records": 345,
+     "start_s": 0.0
+    },
+    "P1>K13": {
+     "bytes": 96580,
+     "end_s": 30.0,
+     "records": 439,
+     "start_s": 0.0
+    },
+    "P2>K00": {
+     "bytes": 46420,
+     "end_s": 30.0,
+     "records": 211,
+     "start_s": 0.0
+    },
+    "P2>K02": {
+     "bytes": 24200,
+     "end_s": 30.0,
+     "records": 110,
+     "start_s": 0.0
+    },
+    "P2>K03": {
+     "bytes": 90420,
+     "end_s": 30.0,
+     "records": 411,
+     "start_s": 0.0
+    },
+    "P2>K04": {
+     "bytes": 503140,
+     "end_s": 30.0,
+     "records": 2287,
+     "start_s": 0.0
+    },
+    "P2>K05": {
+     "bytes": 64240,
+     "end_s": 30.0,
+     "records": 292,
+     "start_s": 0.0
+    },
+    "P2>K06": {
+     "bytes": 53020,
+     "end_s": 30.0,
+     "records": 241,
+     "start_s": 0.0
+    },
+    "P2>K07": {
+     "bytes": 22880,
+     "end_s": 30.0,
+     "records": 104,
+     "start_s": 0.0
+    },
+    "P2>K08": {
+     "bytes": 203500,
+     "end_s": 30.0,
+     "records": 925,
+     "start_s": 0.0
+    },
+    "P2>K09": {
+     "bytes": 29700,
+     "end_s": 30.0,
+     "records": 135,
+     "start_s": 0.0
+    },
+    "P2>K10": {
+     "bytes": 28600,
+     "end_s": 30.0,
+     "records": 130,
+     "start_s": 0.0
+    },
+    "P2>K11": {
+     "bytes": 78540,
+     "end_s": 30.0,
+     "records": 357,
+     "start_s": 0.0
+    },
+    "P2>K13": {
+     "bytes": 104720,
+     "end_s": 30.0,
+     "records": 476,
+     "start_s": 0.0
+    },
+    "P3>K00": {
+     "bytes": 47300,
+     "end_s": 30.0,
+     "records": 215,
+     "start_s": 0.0
+    },
+    "P3>K02": {
+     "bytes": 20460,
+     "end_s": 30.0,
+     "records": 93,
+     "start_s": 0.0
+    },
+    "P3>K03": {
+     "bytes": 88220,
+     "end_s": 30.0,
+     "records": 401,
+     "start_s": 0.0
+    },
+    "P3>K04": {
+     "bytes": 476740,
+     "end_s": 30.0,
+     "records": 2167,
+     "start_s": 0.0
+    },
+    "P3>K05": {
+     "bytes": 60720,
+     "end_s": 30.0,
+     "records": 276,
+     "start_s": 0.0
+    },
+    "P3>K06": {
+     "bytes": 47960,
+     "end_s": 30.0,
+     "records": 218,
+     "start_s": 0.0
+    },
+    "P3>K07": {
+     "bytes": 24640,
+     "end_s": 30.0,
+     "records": 112,
+     "start_s": 0.0
+    },
+    "P3>K08": {
+     "bytes": 210100,
+     "end_s": 30.0,
+     "records": 955,
+     "start_s": 0.0
+    },
+    "P3>K09": {
+     "bytes": 37840,
+     "end_s": 30.0,
+     "records": 172,
+     "start_s": 0.0
+    },
+    "P3>K10": {
+     "bytes": 28600,
+     "end_s": 30.0,
+     "records": 130,
+     "start_s": 0.0
+    },
+    "P3>K11": {
+     "bytes": 84480,
+     "end_s": 30.0,
+     "records": 384,
+     "start_s": 0.0
+    },
+    "P3>K13": {
+     "bytes": 95480,
+     "end_s": 30.0,
+     "records": 434,
+     "start_s": 0.0
+    },
+    "P4>K00": {
+     "bytes": 41360,
+     "end_s": 30.0,
+     "records": 188,
+     "start_s": 0.0
+    },
+    "P4>K02": {
+     "bytes": 19360,
+     "end_s": 30.0,
+     "records": 88,
+     "start_s": 0.0
+    },
+    "P4>K03": {
+     "bytes": 88660,
+     "end_s": 30.0,
+     "records": 403,
+     "start_s": 0.0
+    },
+    "P4>K04": {
+     "bytes": 472780,
+     "end_s": 30.0,
+     "records": 2149,
+     "start_s": 0.0
+    },
+    "P4>K05": {
+     "bytes": 57200,
+     "end_s": 30.0,
+     "records": 260,
+     "start_s": 0.0
+    },
+    "P4>K06": {
+     "bytes": 49060,
+     "end_s": 30.0,
+     "records": 223,
+     "start_s": 0.0
+    },
+    "P4>K07": {
+     "bytes": 22880,
+     "end_s": 30.0,
+     "records": 104,
+     "start_s": 0.0
+    },
+    "P4>K08": {
+     "bytes": 206360,
+     "end_s": 30.0,
+     "records": 938,
+     "start_s": 0.0
+    },
+    "P4>K09": {
+     "bytes": 29480,
+     "end_s": 30.0,
+     "records": 134,
+     "start_s": 0.0
+    },
+    "P4>K10": {
+     "bytes": 31020,
+     "end_s": 30.0,
+     "records": 141,
+     "start_s": 0.0
+    },
+    "P4>K11": {
+     "bytes": 82280,
+     "end_s": 30.0,
+     "records": 374,
+     "start_s": 0.0
+    },
+    "P4>K13": {
+     "bytes": 92620,
+     "end_s": 30.0,
+     "records": 421,
+     "start_s": 0.0
+    }
+   },
+   "metrics": {
+    "brokers": 3,
+    "hottest_partition": 4,
+    "lag_below_100_again_at_s": 22.0,
+    "latency_end_to_end_max": 3010.1,
+    "latency_end_to_end_p50": 7.8,
+    "latency_end_to_end_p95": 1891.7,
+    "latency_end_to_end_p99": 2808.5,
+    "latency_produce_to_ack_p50": 3.79,
+    "latency_produce_to_ack_p99": 61.0,
+    "mean_msgs_per_s": 926.8,
+    "messages": 27803,
+    "murmur2_verified_against_kafka_test_vectors": true,
+    "partition_gini": 0.588,
+    "partition_skew_max_over_mean": 5.54,
+    "partitions": 14,
+    "peak_lag_at_s": 21.0,
+    "peak_lag_messages": 2791,
+    "peak_msgs_per_s_250ms_window": 2640.0,
+    "replication_factor": 3,
+    "seed": 2026,
+    "sim_seconds": 30.0,
+    "topics": 3
+   },
+   "series": {
+    "channels": {
+     "lag:C0": [
+      126,
+      "25926b58b1efaf29",
+      2059
+     ],
+     "lag:C1": [
+      126,
+      "87839bc4301c46a2",
+      732
+     ],
+     "lag:C2": [
+      126,
+      "418d92c3edec3051",
+      8
+     ],
+     "rate:K00": [
+      126,
+      "fa8ef120ee4817a9",
+      60.0
+     ],
+     "rate:K01": [
+      126,
+      "9a2223b519dcd1f8",
+      0.0
+     ],
+     "rate:K02": [
+      126,
+      "e1a397952eca73d7",
+      40.0
+     ],
+     "rate:K03": [
+      126,
+      "7f026919aa0df7da",
+      112.0
+     ],
+     "rate:K04": [
+      126,
+      "e87abab11bca1a56",
+      2080.0
+     ],
+     "rate:K05": [
+      126,
+      "3717bd7a7e7dc409",
+      80.0
+     ],
+     "rate:K06": [
+      126,
+      "d4b732d5e9893f29",
+      76.0
+     ],
+     "rate:K07": [
+      126,
+      "607c723c9f36d0e6",
+      44.0
+     ],
+     "rate:K08": [
+      126,
+      "89f734eb13894369",
+      1796.0
+     ],
+     "rate:K09": [
+      126,
+      "751a9ab2cae5dc04",
+      60.0
+     ],
+     "rate:K10": [
+      126,
+      "edfb439c3d2334b0",
+      52.0
+     ],
+     "rate:K11": [
+      126,
+      "40e7c856a11e112a",
+      124.0
+     ],
+     "rate:K12": [
+      126,
+      "9a2223b519dcd1f8",
+      0.0
+     ],
+     "rate:K13": [
+      126,
+      "5b7b87bab217e328",
+      1864.0
+     ],
+     "total_lag": [
+      126,
+      "189c809578f5a6af",
+      2791
+     ],
+     "total_rate": [
+      126,
+      "9b78b8e83beac87d",
+      2640.0
+     ]
+    },
+    "t": [
+     126,
+     "8a8a4c0f9de7d588"
+    ]
+   },
+   "stages": {
+    "C0": {
+     "end_s": 31.25,
+     "kind": "consumer",
+     "layer": 2,
+     "metrics": {
+      "dies_at_s": null,
+      "peak_lag": 2059,
+      "records_in": 9632
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "C1": {
+     "end_s": 31.25,
+     "kind": "consumer",
+     "layer": 2,
+     "metrics": {
+      "dies_at_s": null,
+      "peak_lag": 732,
+      "records_in": 12609
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "C2": {
+     "end_s": 18.0,
+     "kind": "consumer",
+     "layer": 2,
+     "metrics": {
+      "dies_at_s": 18.0,
+      "peak_lag": 8,
+      "records_in": 5562
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K00": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 0,
+      "peak_msgs_per_s": 60.0,
+      "records_in": 1000,
+      "topic_index": 0
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K01": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 1,
+      "peak_msgs_per_s": 0.0,
+      "records_in": 0,
+      "topic_index": 0
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K02": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 2,
+      "peak_msgs_per_s": 40.0,
+      "records_in": 499,
+      "topic_index": 0
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K03": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 0,
+      "peak_msgs_per_s": 112.0,
+      "records_in": 2081,
+      "topic_index": 0
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K04": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 1,
+      "peak_msgs_per_s": 2080.0,
+      "records_in": 10997,
+      "topic_index": 0
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K05": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 2,
+      "peak_msgs_per_s": 80.0,
+      "records_in": 1384,
+      "topic_index": 0
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K06": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 0,
+      "peak_msgs_per_s": 76.0,
+      "records_in": 1171,
+      "topic_index": 1
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K07": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 1,
+      "peak_msgs_per_s": 44.0,
+      "records_in": 561,
+      "topic_index": 1
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K08": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 2,
+      "peak_msgs_per_s": 1796.0,
+      "records_in": 4683,
+      "topic_index": 1
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K09": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 0,
+      "peak_msgs_per_s": 60.0,
+      "records_in": 745,
+      "topic_index": 1
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K10": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 1,
+      "peak_msgs_per_s": 52.0,
+      "records_in": 626,
+      "topic_index": 2
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K11": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 2,
+      "peak_msgs_per_s": 124.0,
+      "records_in": 1834,
+      "topic_index": 2
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K12": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 0,
+      "peak_msgs_per_s": 0.0,
+      "records_in": 0,
+      "topic_index": 2
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "K13": {
+     "end_s": 31.25,
+     "kind": "partition",
+     "layer": 1,
+     "metrics": {
+      "leader_broker": 1,
+      "peak_msgs_per_s": 1864.0,
+      "records_in": 2222,
+      "topic_index": 2
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "P0": {
+     "end_s": 30.0,
+     "kind": "producer",
+     "layer": 0,
+     "metrics": {
+      "records_out": 5574
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "P1": {
+     "end_s": 30.0,
+     "kind": "producer",
+     "layer": 0,
+     "metrics": {
+      "records_out": 5570
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "P2": {
+     "end_s": 30.0,
+     "kind": "producer",
+     "layer": 0,
+     "metrics": {
+      "records_out": 5679
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "P3": {
+     "end_s": 30.0,
+     "kind": "producer",
+     "layer": 0,
+     "metrics": {
+      "records_out": 5557
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    },
+    "P4": {
+     "end_s": 30.0,
+     "kind": "producer",
+     "layer": 0,
+     "metrics": {
+      "records_out": 5423
+     },
+     "parallelism": 1,
+     "start_s": 0.0
+    }
+   },
+   "time": {
+    "duration": 31.25,
+    "unit": "s"
+   }
+  },
+  "input_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "kind": "x3d-trace",
+  "op": "ingest",
+  "output_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scene": {
+   "bytes": 752673,
+   "content_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+   "file": "kafka-gossip.x3d",
+   "file_sha256": "f4d174ae72e12c4a77df3c46d3c7fb0b30a1aaa515a384d1108e64d135f48ca8",
+   "generator": "X3D Blender I/O v2.6.1",
+   "says_synthetic": true
+  },
+  "source": {
+   "created_utc": "2026-10-18T00:00:00Z",
+   "data": {
+    "description": "Generated events: Poisson chatter plus Hawkes scandal cascades on fictional names",
+    "license_note": "Fully synthetic; all names are fictional",
+    "origin": "kafka_sim.py",
+    "rows_or_bytes_read": 27803
+   },
+   "engine": {
+    "name": "kafka_sim.py (Kafka murmur2 partitioner, FIFO leader queues, eager rebalance)",
+    "version": "1"
+   },
+   "kind": "kafka-sim",
+   "provenance": {
+    "files": {
+     "events.json": "fea674c60c08f8516045585f8a0011f0f402d39575d95d45f654c6a34287e094",
+     "kafka_sim.py": "444ac27615a18e1018ae7f8dc02343db994968374560c54e952383fddb3984cf",
+     "metrics.json": "25b0cf4376921c0fb0f6cfb147dfae8b523b8328c9d28ed0dc47e752752c9b81"
+    },
+    "seed": 2026
+   },
+   "run_id": "kafka-sim-seed2026",
+   "synthetic": true,
+   "title": "Gossip stream on a 3-broker Kafka cluster (SYNTHETIC)"
+  },
+  "trace": {
+   "bytes": 49507,
+   "file": "kafka-gossip.trace.json",
+   "schema": "x3d-trace/1",
+   "sha256": "3e85b454890bcbc87a9ce74be0bdda8303a386e8237aab04c33ffe0d0813af30"
+  }
+ },
+ {
+  "agent": "trace_to_scene.py",
+  "blender": "Blender 5.1.0;build date: 2026-03-17;build hash: adfe2921d5f3",
+  "evidence": {
+   "blend": {
+    "bytes": 200848,
+    "path": "scenes/kafka-gossip.blend",
+    "sha256": "9cb171940738a5995d5ae5999cdec6fb55ca1488c1bf820c0c81578e0afac90d"
+   },
+   "build_report": {
+    "bytes": 2362,
+    "path": "out/scene/kafka-gossip.build.json",
+    "sha256": "66e2e39824efe37ab16b74b62af93961015d332d9ede51ee5aef6321f3d4de33"
+   },
+   "render_check": {
+    "bytes": 2565,
+    "path": "out/scene/kafka-gossip.render.json",
+    "sha256": "0483a45f38ec0c42fbebdd36134177c33751897b4e199281316e042f0f9fdbd1"
+   }
+  },
+  "exporter": "X3D Blender I/O v2.6.1",
+  "exporter_source": "scene-meta",
+  "input_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "kind": "trace-to-scene",
+  "note": "blender, exporter and params are declared by the builder; the script hash, the evidence file hashes and the scene's generator meta are the witnessed parts",
+  "op": "transform",
+  "output_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "params": {
+   "amb_total": 140,
+   "compact": true,
+   "fps": 24,
+   "frames": 360,
+   "max_kb": 900,
+   "step": 1
+  },
+  "prev": "e1c8a0a649cfc3f1820b440a80feaea8ed2f14811a09c5cf9b8ac069e947550c",
+  "script": {
+   "path": "scripts/scene/trace_to_scene.py",
+   "sha256": "b79d16d7acbbe352bc1c6187e093a8248ba603c14878697f5d0733675ef301e2"
+  },
+  "trace_sha256": "3e85b454890bcbc87a9ce74be0bdda8303a386e8237aab04c33ffe0d0813af30"
+ },
+ {
+  "input_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "op": "validate",
+  "output_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "prev": "01583131f3f858bc17ced4201ac395cf2e6937e210313ad57094c926c6c95998",
+  "repo": {
+   "branch": "fix/physics-findings",
+   "commit_date": "2026-10-17T18:27:11-07:00",
+   "dirty_tracked": 0,
+   "name": "x3d_mcp",
+   "sha": "fa0b389"
+  },
+  "scene_file_sha256": "f4d174ae72e12c4a77df3c46d3c7fb0b30a1aaa515a384d1108e64d135f48ca8",
+  "semantic": {
+   "error_codes": [],
+   "errors": 0,
+   "report_sha256": "b19ea0376d2c6edb7faa505bb6458ba981db754f56b16d020135cf2ba790e8d3",
+   "warnings": 0
+  },
+  "validator": "x3d_mcp validate_x3d + validate_semantic",
+  "validator_ref": "fa0b389",
+  "verdict": "valid",
+  "xsd": {
+   "errors": [],
+   "n_errors": 0,
+   "schema_version": "4.0",
+   "valid": true
+  }
+ },
+ {
+  "agent": "ingest_trace.py",
+  "claims": {
+   "channels": 19,
+   "entities": 10,
+   "flows": 80,
+   "metrics": 22,
+   "stages": 22
+  },
+  "input_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "kind": "kafka-sim",
+  "ledger_jobs": null,
+  "note": "redundant roll-up so the validate step has a successor (DESIGN.md section 3, limit 1)",
+  "op": "summary",
+  "output_sha256": "a495edd0e96876983017f46926db24cfa1c0083f28c06aba87c995a33b313359",
+  "prev": "81c57dda220d401f00a9930201a2a98b16f9ee4c6038b522c03dad21f16ac4f0",
+  "scene_file_sha256": "f4d174ae72e12c4a77df3c46d3c7fb0b30a1aaa515a384d1108e64d135f48ca8",
+  "synthetic": true,
+  "trace_sha256": "3e85b454890bcbc87a9ce74be0bdda8303a386e8237aab04c33ffe0d0813af30",
+  "verdict": "valid"
+ }
+]

@@ -1,0 +1,815 @@
+[
+ {
+  "agent": "ingest_trace.py",
+  "claims": {
+   "entities": {
+    "e1": {
+     "label": "Action Park",
+     "rank": 1,
+     "series": "c1b98faec11aef10",
+     "stage": "S08",
+     "value": 25694
+    },
+    "e10": {
+     "label": "Steven Soderbergh",
+     "rank": 10,
+     "series": "60327f561f1f6aee",
+     "stage": "S08",
+     "value": 9649
+    },
+    "e11": {
+     "label": "Alexander McQueen",
+     "rank": 11,
+     "series": "cd35b9775d449963",
+     "stage": "S08",
+     "value": 7438
+    },
+    "e12": {
+     "label": "Mount Sneffels",
+     "rank": 12,
+     "series": "15a41211669d84fe",
+     "stage": "S08",
+     "value": 5812
+    },
+    "e13": {
+     "label": "Daphne Caruana Galizia",
+     "rank": 13,
+     "series": null,
+     "stage": "S08",
+     "value": 6074
+    },
+    "e14": {
+     "label": "Tesla Roadster (2028)",
+     "rank": 14,
+     "series": null,
+     "stage": "S08",
+     "value": 5635
+    },
+    "e15": {
+     "label": "Elizabeth Holmes",
+     "rank": 15,
+     "series": null,
+     "stage": "S08",
+     "value": 34533
+    },
+    "e16": {
+     "label": "Roosevelt dime",
+     "rank": 16,
+     "series": null,
+     "stage": "S08",
+     "value": 5680
+    },
+    "e17": {
+     "label": "You Can See Everything",
+     "rank": 17,
+     "series": null,
+     "stage": "S08",
+     "value": 41075
+    },
+    "e18": {
+     "label": "Autistici/Inventati",
+     "rank": 18,
+     "series": null,
+     "stage": "S08",
+     "value": 6032
+    },
+    "e19": {
+     "label": "Anthony Scaramucci",
+     "rank": 19,
+     "series": null,
+     "stage": "S08",
+     "value": 13979
+    },
+    "e2": {
+     "label": "Tesla Roadster (second generation)",
+     "rank": 2,
+     "series": "7d5df28fb2d5491e",
+     "stage": "S08",
+     "value": 22406
+    },
+    "e20": {
+     "label": "The Hunger (1983 film)",
+     "rank": 20,
+     "series": null,
+     "stage": "S08",
+     "value": 5423
+    },
+    "e21": {
+     "label": "Bela Bajaria",
+     "rank": 21,
+     "series": null,
+     "stage": "S08",
+     "value": 5583
+    },
+    "e22": {
+     "label": "Esther McGregor",
+     "rank": 22,
+     "series": null,
+     "stage": "S08",
+     "value": 6084
+    },
+    "e23": {
+     "label": "Milwaukee Brewers",
+     "rank": 23,
+     "series": null,
+     "stage": "S08",
+     "value": 18527
+    },
+    "e24": {
+     "label": "Emilio Sakraya",
+     "rank": 24,
+     "series": null,
+     "stage": "S08",
+     "value": 5489
+    },
+    "e25": {
+     "label": "Pat Murphy (baseball manager)",
+     "rank": 25,
+     "series": null,
+     "stage": "S08",
+     "value": 9880
+    },
+    "e26": {
+     "label": "Nathan Fielder",
+     "rank": 26,
+     "series": null,
+     "stage": "S08",
+     "value": 12578
+    },
+    "e27": {
+     "label": "HTTP 404",
+     "rank": 27,
+     "series": null,
+     "stage": "S08",
+     "value": 13156
+    },
+    "e28": {
+     "label": "Jailer 2",
+     "rank": 28,
+     "series": null,
+     "stage": "S08",
+     "value": 37377
+    },
+    "e29": {
+     "label": "Christian Yelich",
+     "rank": 29,
+     "series": null,
+     "stage": "S08",
+     "value": 6435
+    },
+    "e3": {
+     "label": "Hello Kitty Island Adventure",
+     "rank": 3,
+     "series": "9b3c8a77c84abe9a",
+     "stage": "S08",
+     "value": 15042
+    },
+    "e30": {
+     "label": "Crystal Lake (TV series)",
+     "rank": 30,
+     "series": null,
+     "stage": "S08",
+     "value": 20246
+    },
+    "e31": {
+     "label": "Street Fighter (2026 film)",
+     "rank": 31,
+     "series": null,
+     "stage": "S08",
+     "value": 34250
+    },
+    "e32": {
+     "label": "Dopamine Chamber",
+     "rank": 32,
+     "series": null,
+     "stage": "S08",
+     "value": 5402
+    },
+    "e33": {
+     "label": "Theranos",
+     "rank": 33,
+     "series": null,
+     "stage": "S08",
+     "value": 7114
+    },
+    "e34": {
+     "label": "Fontaines D.C.",
+     "rank": 34,
+     "series": null,
+     "stage": "S08",
+     "value": 6591
+    },
+    "e35": {
+     "label": "The Diplomat (American TV series)",
+     "rank": 35,
+     "series": null,
+     "stage": "S08",
+     "value": 12220
+    },
+    "e36": {
+     "label": "Nahui Ollin",
+     "rank": 36,
+     "series": null,
+     "stage": "S08",
+     "value": 8810
+    },
+    "e37": {
+     "label": "Klara and the Sun (film)",
+     "rank": 37,
+     "series": null,
+     "stage": "S08",
+     "value": 5589
+    },
+    "e38": {
+     "label": "Jake Bauers",
+     "rank": 38,
+     "series": null,
+     "stage": "S08",
+     "value": 7200
+    },
+    "e4": {
+     "label": "The Hunger (collection)",
+     "rank": 4,
+     "series": "248f3e5775797c16",
+     "stage": "S08",
+     "value": 9802
+    },
+    "e5": {
+     "label": "Tesla Roadster (first generation)",
+     "rank": 5,
+     "series": "668f627a129f611d",
+     "stage": "S08",
+     "value": 10999
+    },
+    "e6": {
+     "label": "Bend, Oregon",
+     "rank": 6,
+     "series": "8292e1072c30fa56",
+     "stage": "S08",
+     "value": 12425
+    },
+    "e7": {
+     "label": "Hyron Andrews",
+     "rank": 7,
+     "series": "cfa5af2d61f4a477",
+     "stage": "S08",
+     "value": 8078
+    },
+    "e8": {
+     "label": "Jadwiga of Poland",
+     "rank": 8,
+     "series": "65126daf0ca24300",
+     "stage": "S08",
+     "value": 8203
+    },
+    "e9": {
+     "label": "October 16",
+     "rank": 9,
+     "series": "d7ed31716ddd27e1",
+     "stage": "S08",
+     "value": 10829
+    }
+   },
+   "flows": {
+    "S00>S02": {
+     "bytes": 851099173,
+     "end_s": 2.501,
+     "records": 25003463,
+     "start_s": 2.481
+    },
+    "S00>S03": {
+     "bytes": 851099173,
+     "end_s": 2.501,
+     "records": 25003463,
+     "start_s": 2.481
+    },
+    "S00>S05": {
+     "bytes": 851099173,
+     "end_s": 2.687,
+     "records": 25003463,
+     "start_s": 2.481
+    },
+    "S01>S04": {
+     "bytes": 224262666,
+     "end_s": 1.391,
+     "records": 6585733,
+     "start_s": 1.371
+    },
+    "S01>S06": {
+     "bytes": 224262666,
+     "end_s": 2.843,
+     "records": 6585733,
+     "start_s": 1.371
+    },
+    "S02>S03": {
+     "bytes": 97823613,
+     "end_s": 2.6270000000000002,
+     "records": 2843045,
+     "start_s": 2.607
+    },
+    "S03>S05": {
+     "bytes": 125100277,
+     "end_s": 2.687,
+     "records": 3654594,
+     "start_s": 2.663
+    },
+    "S04>S06": {
+     "bytes": 214041860,
+     "end_s": 2.843,
+     "records": 6277553,
+     "start_s": 1.878
+    },
+    "S05>S07": {
+     "bytes": 303920390,
+     "end_s": 3.103,
+     "records": 8866542,
+     "start_s": 3.083
+    },
+    "S06>S07": {
+     "bytes": 4442,
+     "end_s": 3.089,
+     "records": 139,
+     "start_s": 2.924
+    },
+    "S07>S08": {
+     "bytes": 6944,
+     "end_s": 3.164,
+     "records": 139,
+     "start_s": 3.144
+    }
+   },
+   "metrics": {
+    "bytes_billed_total": 10837032960,
+    "bytes_processed_q1": 5729925010,
+    "elapsed_ms_q1": 3275,
+    "entities_labelled": 38,
+    "entities_omitted_by_rule": 2,
+    "max_skew_ratio": 7.16,
+    "rows_returned_q1": 40,
+    "rows_scanned_q1": 132262995,
+    "shuffle_bytes_total_q1": 1816261424,
+    "slot_ms_q1": 160676,
+    "stages_q1": 9
+   },
+   "series": {
+    "channels": {
+     "derived:shuffle_bytes_cumulative": [
+      67,
+      "721fe4d8ba38b0de",
+      1816261424
+     ],
+     "stage:S00:progress": [
+      67,
+      "ca3c537918f64267",
+      1.0
+     ],
+     "stage:S01:progress": [
+      67,
+      "12c6d97e47a70dc8",
+      1.0
+     ],
+     "stage:S02:progress": [
+      67,
+      "b397d10087a2e2c3",
+      1.0
+     ],
+     "stage:S03:progress": [
+      67,
+      "68156923564fca90",
+      1.0
+     ],
+     "stage:S04:progress": [
+      67,
+      "6c5643a3d3d32e1f",
+      1.0
+     ],
+     "stage:S05:progress": [
+      67,
+      "c65e152f27814710",
+      1.0
+     ],
+     "stage:S06:progress": [
+      67,
+      "1b2738df3adc4550",
+      1.0
+     ],
+     "stage:S07:progress": [
+      67,
+      "341c60a242d9ea85",
+      1.0
+     ],
+     "stage:S08:progress": [
+      67,
+      "fd05c5239fe66bf6",
+      1.0
+     ]
+    },
+    "t": [
+     67,
+     "a9b050b1f8fcb6d0"
+    ]
+   },
+   "stages": {
+    "S00": {
+     "end_s": 2.481,
+     "kind": "scan",
+     "layer": 0,
+     "metrics": {
+      "bytes_out": 851099173,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.41576014858052535,
+      "compute_ratio_max": 1.0,
+      "read_ratio_avg": 0.06314672326877156,
+      "read_ratio_max": 0.20456354470681878,
+      "records_in": 105487456,
+      "records_out": 25003463,
+      "skew_ratio": 2.41,
+      "slot_ms": 82315,
+      "wait_ratio_avg": 0.0002653223666755107,
+      "wait_ratio_max": 0.0002653223666755107,
+      "write_ratio_avg": 0.0042451578668081715,
+      "write_ratio_max": 0.009551605200318386
+     },
+     "parallelism": 45,
+     "start_s": 0.084
+    },
+    "S01": {
+     "end_s": 1.371,
+     "kind": "scan",
+     "layer": 0,
+     "metrics": {
+      "bytes_out": 224262666,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.0989652427699655,
+      "compute_ratio_max": 0.7081453966569382,
+      "read_ratio_avg": 0.01883788803396126,
+      "read_ratio_max": 0.14247811090474927,
+      "records_in": 26775539,
+      "records_out": 6585733,
+      "skew_ratio": 7.16,
+      "slot_ms": 41960,
+      "wait_ratio_avg": 0.0002653223666755107,
+      "wait_ratio_max": 0.0002653223666755107,
+      "write_ratio_avg": 0.0015919342000530645,
+      "write_ratio_max": 0.0066330591668877685
+     },
+     "parallelism": 45,
+     "start_s": 0.088
+    },
+    "S02": {
+     "end_s": 2.607,
+     "kind": "shuffle",
+     "layer": 1,
+     "metrics": {
+      "bytes_out": 97823613,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.2220748209074025,
+      "compute_ratio_max": 0.2809763863093659,
+      "read_ratio_avg": 0.0,
+      "read_ratio_max": 0.0,
+      "records_in": 2843045,
+      "records_out": 2843045,
+      "skew_ratio": 1.27,
+      "slot_ms": 4578,
+      "wait_ratio_avg": 0.0002653223666755107,
+      "wait_ratio_max": 0.0002653223666755107,
+      "write_ratio_avg": 0.0026532236667551074,
+      "write_ratio_max": 0.003183868400106129
+     },
+     "parallelism": 2,
+     "start_s": 0.999
+    },
+    "S03": {
+     "end_s": 2.663,
+     "kind": "shuffle",
+     "layer": 2,
+     "metrics": {
+      "bytes_out": 125100277,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.30565136641018836,
+      "compute_ratio_max": 0.3385513398779517,
+      "read_ratio_avg": 0.0,
+      "read_ratio_max": 0.0,
+      "records_in": 3654594,
+      "records_out": 3654594,
+      "skew_ratio": 1.11,
+      "slot_ms": 4590,
+      "wait_ratio_avg": 0.0018572565667285751,
+      "wait_ratio_max": 0.00344919076678164,
+      "write_ratio_avg": 0.0026532236667551074,
+      "write_ratio_max": 0.003183868400106129
+     },
+     "parallelism": 2,
+     "start_s": 1.011
+    },
+    "S04": {
+     "end_s": 1.878,
+     "kind": "shuffle",
+     "layer": 1,
+     "metrics": {
+      "bytes_out": 214041860,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.2892013796763067,
+      "compute_ratio_max": 0.3404085964446803,
+      "read_ratio_avg": 0.0,
+      "read_ratio_max": 0.0,
+      "records_in": 6277553,
+      "records_out": 6277553,
+      "skew_ratio": 1.18,
+      "slot_ms": 4481,
+      "wait_ratio_avg": 0.0002653223666755107,
+      "wait_ratio_max": 0.0002653223666755107,
+      "write_ratio_avg": 0.007429026266914301,
+      "write_ratio_max": 0.011939506500397984
+     },
+     "parallelism": 4,
+     "start_s": 1.374
+    },
+    "S05": {
+     "end_s": 3.083,
+     "kind": "aggregate",
+     "layer": 3,
+     "metrics": {
+      "bytes_out": 303920390,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.10957813743698594,
+      "compute_ratio_max": 0.17219421597240647,
+      "read_ratio_avg": 0.0,
+      "read_ratio_max": 0.0,
+      "records_in": 25003463,
+      "records_out": 8866542,
+      "skew_ratio": 1.57,
+      "slot_ms": 16149,
+      "wait_ratio_avg": 0.0002653223666755107,
+      "wait_ratio_max": 0.0002653223666755107,
+      "write_ratio_avg": 0.004510480233483683,
+      "write_ratio_max": 0.010347572300344918
+     },
+     "parallelism": 40,
+     "start_s": 2.687
+    },
+    "S06": {
+     "end_s": 2.924,
+     "kind": "aggregate",
+     "layer": 2,
+     "metrics": {
+      "bytes_out": 4442,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.019103210400636773,
+      "compute_ratio_max": 0.027858848500928627,
+      "read_ratio_avg": 0.0,
+      "read_ratio_max": 0.0,
+      "records_in": 6585733,
+      "records_out": 139,
+      "skew_ratio": 1.46,
+      "slot_ms": 3247,
+      "wait_ratio_avg": 0.0005306447333510214,
+      "wait_ratio_max": 0.0005306447333510214,
+      "write_ratio_avg": 0.0010612894667020429,
+      "write_ratio_max": 0.0058370920668612365
+     },
+     "parallelism": 40,
+     "start_s": 2.843
+    },
+    "S07": {
+     "end_s": 3.144,
+     "kind": "join",
+     "layer": 4,
+     "metrics": {
+      "bytes_out": 6944,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.00689838153356328,
+      "compute_ratio_max": 0.015919342000530644,
+      "read_ratio_avg": 0.0,
+      "read_ratio_max": 0.0,
+      "records_in": 6027642,
+      "records_out": 139,
+      "skew_ratio": 2.31,
+      "slot_ms": 3335,
+      "wait_ratio_avg": 0.0007959671000265323,
+      "wait_ratio_max": 0.0029185460334306182,
+      "write_ratio_avg": 0.0002653223666755107,
+      "write_ratio_max": 0.0010612894667020429
+     },
+     "parallelism": 100,
+     "start_s": 3.089
+    },
+    "S08": {
+     "end_s": 3.151,
+     "kind": "output",
+     "layer": 5,
+     "metrics": {
+      "bytes_out": 2059,
+      "bytes_spilled": 0,
+      "compute_ratio_avg": 0.0021225789334040858,
+      "compute_ratio_max": 0.0021225789334040858,
+      "read_ratio_avg": 0.0,
+      "read_ratio_max": 0.0,
+      "records_in": 139,
+      "records_out": 40,
+      "skew_ratio": 1.0,
+      "slot_ms": 16,
+      "wait_ratio_avg": 0.0023879013000795966,
+      "wait_ratio_max": 0.0023879013000795966,
+      "write_ratio_avg": 0.0010612894667020429,
+      "write_ratio_max": 0.0010612894667020429
+     },
+     "parallelism": 1,
+     "start_s": 3.097
+    }
+   },
+   "time": {
+    "duration": 3.275,
+    "unit": "s"
+   }
+  },
+  "input_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "kind": "x3d-trace",
+  "ledger": {
+   "at_stamp": {
+    "bytes_billed_total": 10858004480,
+    "rows": 7,
+    "sha256": "530cf5a5d0b9e193aac0a500670aa9850e5450f44d76ffe02304b776b58d730f",
+    "unattributed": [
+     {
+      "bytes_billed": 20971520,
+      "name": "pre-ledger-metadata-queries"
+     }
+    ]
+   },
+   "file": "bq-ledger.jsonl",
+   "jobs": {
+    "x3d_q1_rising_1792300697": {
+     "bytes_billed": 5730467840,
+     "cap": null,
+     "dry_run_bytes": 5927639055,
+     "name": "q1_rising",
+     "sql_sha256": "126453579ba5f2f592d356fb4a2e1841996cda0437ac1ae62f166b5161bfaf08"
+    },
+    "x3d_q2_hourly_1792300758": {
+     "bytes_billed": 5106565120,
+     "cap": null,
+     "dry_run_bytes": 5304168715,
+     "name": "q2_hourly",
+     "sql_sha256": "70d5d523e9744f8dd197d7efb1bd995c23954a8e60b476ef0c46da4c6635c5ad"
+    }
+   }
+  },
+  "op": "ingest",
+  "output_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scene": {
+   "bytes": 502624,
+   "content_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+   "file": "bq-wikipedia.x3d",
+   "file_sha256": "c4be8bef6442557468c462d0cda0648b1e385481b184c368ac86003551508c6a",
+   "generator": "X3D Blender I/O v2.6.1",
+   "says_synthetic": false
+  },
+  "source": {
+   "created_utc": "2026-10-18T05:18:28.433176+00:00",
+   "data": {
+    "description": "Real hourly pageview counts for English Wikipedia (desktop site, namespace 0): 2026-10-16 against the 2026-10-13..15 daily average",
+    "license_note": "Wikimedia Foundation pageview counts exposed as a BigQuery public dataset; check Wikimedia's terms before redistributing raw numbers.",
+    "omitted_by_rule": {
+     "count": 2,
+     "regex": "shoot|attack|massacre|killing|murder|death|bombing|terror|assassin|genocide|war_crime|rape|abuse|suicide|crash|disaster|school_sho",
+     "rule": "titles matching a violence/tragedy keyword regex are not shown as labelled entities; they still count in every engine statistic"
+    },
+    "origin": "bigquery-public-data.wikipedia.pageviews_2026 (partitioned by day, clustered by wiki, title)",
+    "rows_or_bytes_read": 132262995
+   },
+   "engine": {
+    "name": "Google BigQuery (on-demand, location US)",
+    "version": null
+   },
+   "kind": "bigquery",
+   "provenance": {
+    "bytes_billed": 10837032960,
+    "bytes_processed": 10836379680,
+    "cache_hit": [
+     false,
+     false
+    ],
+    "files": {
+     "q1_rising.job.json": "c0bfd23db76b06b12f4c22f0c2064d6184f18fd5262709a28a89661b1b5f82ee",
+     "q1_rising.rows.json": "01f2ff079b31ab83f4ec10a4daa9c27df934dcef8ac008f0faad34767fd7c167",
+     "q2_hourly.job.json": "f8a74ed324ef841e82bcb6a9e0160bdd4923d021cc8a271be4c7da105aedefca",
+     "q2_hourly.rows.json": "3f0aa307fe3ffc5255df25dfb635dcfc77ec65d2f69253071aeea038427429ea"
+    },
+    "job_ids": [
+     "x3d_q1_rising_1792300697",
+     "x3d_q2_hourly_1792300758"
+    ],
+    "location": "US",
+    "partition_range": "pageviews_2026 2026-10-13 .. 2026-10-16",
+    "project": "key-tokenizer-237718",
+    "query_sql_sha256": {
+     "q1_rising": "126453579ba5f2f592d356fb4a2e1841996cda0437ac1ae62f166b5161bfaf08",
+     "q2_hourly": "70d5d523e9744f8dd197d7efb1bd995c23954a8e60b476ef0c46da4c6635c5ad"
+    }
+   },
+   "run_id": "x3d_q1_rising_1792300697",
+   "synthetic": false,
+   "title": "A day of English Wikipedia attention on BigQuery (REAL DATA)"
+  },
+  "trace": {
+   "bytes": 26056,
+   "file": "bq-wikipedia.trace.json",
+   "schema": "x3d-trace/1",
+   "sha256": "0ed4d871f59728951c05814a819ba6dd91e52b342d6587afaa59a6d6ee79d1ea"
+  }
+ },
+ {
+  "agent": "trace_to_scene.py",
+  "blender": "Blender 5.1.0;build date: 2026-03-17;build hash: adfe2921d5f3",
+  "evidence": {
+   "blend": {
+    "bytes": 193305,
+    "path": "scenes/bq-wikipedia.blend",
+    "sha256": "122a16ad4220938374d8fee168a03e4bb75668fb700259ede411d8da205bb880"
+   },
+   "build_report": {
+    "bytes": 2205,
+    "path": "out/scene/bq-wikipedia.build.json",
+    "sha256": "52f0706abab5847caef2657ecfa26da3910551d6c34481d3714e72c7ac7cd81c"
+   },
+   "render_check": {
+    "bytes": 1918,
+    "path": "out/scene/bq-wikipedia.render.json",
+    "sha256": "33709a111abed386fe11f75f7f57860668db87d5c21b49260da389016dc8939b"
+   }
+  },
+  "exporter": "X3D Blender I/O v2.6.1",
+  "exporter_source": "scene-meta",
+  "input_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "kind": "trace-to-scene",
+  "note": "blender, exporter and params are declared by the builder; the script hash, the evidence file hashes and the scene's generator meta are the witnessed parts",
+  "op": "transform",
+  "output_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "params": {
+   "amb_total": 140,
+   "compact": true,
+   "fps": 24,
+   "frames": 360,
+   "max_kb": 900,
+   "step": 1
+  },
+  "prev": "688c684bd8033d7408d25fca0c08b58b937aab44f6eb7426fa87d5adc68cb08e",
+  "script": {
+   "path": "scripts/scene/trace_to_scene.py",
+   "sha256": "b79d16d7acbbe352bc1c6187e093a8248ba603c14878697f5d0733675ef301e2"
+  },
+  "trace_sha256": "0ed4d871f59728951c05814a819ba6dd91e52b342d6587afaa59a6d6ee79d1ea"
+ },
+ {
+  "input_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "op": "validate",
+  "output_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "prev": "b7316776fa8596d347ffcaffc5991cd6070bd44f77deb0bd0f93b9c5de315c6c",
+  "repo": {
+   "branch": "fix/physics-findings",
+   "commit_date": "2026-10-17T18:27:11-07:00",
+   "dirty_tracked": 0,
+   "name": "x3d_mcp",
+   "sha": "fa0b389"
+  },
+  "scene_file_sha256": "c4be8bef6442557468c462d0cda0648b1e385481b184c368ac86003551508c6a",
+  "semantic": {
+   "error_codes": [],
+   "errors": 0,
+   "report_sha256": "2dc1b95d12457fcaf2ce6f8a3ae707b1ae0d77a91af8091ef360446f581a495f",
+   "warnings": 0
+  },
+  "validator": "x3d_mcp validate_x3d + validate_semantic",
+  "validator_ref": "fa0b389",
+  "verdict": "valid",
+  "xsd": {
+   "errors": [],
+   "n_errors": 0,
+   "schema_version": "4.0",
+   "valid": true
+  }
+ },
+ {
+  "agent": "ingest_trace.py",
+  "claims": {
+   "channels": 10,
+   "entities": 38,
+   "flows": 11,
+   "metrics": 11,
+   "stages": 9
+  },
+  "input_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "kind": "bigquery",
+  "ledger_jobs": 2,
+  "note": "redundant roll-up so the validate step has a successor (DESIGN.md section 3, limit 1)",
+  "op": "summary",
+  "output_sha256": "5d492dcff020f1d8253cbe3da9855003f637de6c93551aada1e448da14052de2",
+  "prev": "6b6ef1627e7cf583321fb0b180f2b3c3e0ed00462829cb0a9736525a41523bf0",
+  "scene_file_sha256": "c4be8bef6442557468c462d0cda0648b1e385481b184c368ac86003551508c6a",
+  "synthetic": false,
+  "trace_sha256": "0ed4d871f59728951c05814a819ba6dd91e52b342d6587afaa59a6d6ee79d1ea",
+  "verdict": "valid"
+ }
+]
